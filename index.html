@@ -3701,6 +3701,112 @@
     }
     .game-next-btn:hover, .game-submit-btn:hover { opacity: 0.85; }
 
+    /* Missing Pieces */
+    .mp-set-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      max-width: 520px;
+      margin: 0 auto 0.4rem;
+    }
+    .mp-set-tile { padding: 0.75rem 0.4rem; }
+    .mp-set-label { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 900; color: var(--blue); }
+    body.dark-mode .mp-set-label { color: #ffffff !important; }
+    .mp-set-tile.locked .mp-set-label { font-size: 0.85rem; }
+    .mp-range-row {
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.8rem 0 0.2rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+    .mp-range-row input { width: 5.5rem; text-align: center; margin: 0; }
+    .mp-locked-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.5; }
+    body.dark-mode .mp-locked-note { color: #c0cce0 !important; }
+    .mp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+    .mp-step-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+    body.dark-mode .mp-step-label { color: #c0cce0 !important; }
+    .mp-verse {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 2.4;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
+    }
+    body.dark-mode .mp-verse { background: #161927; }
+    .mp-verse.mp-study { line-height: 1.9; }
+    .mp-word { white-space: nowrap; }
+    .mp-blank {
+      display: inline-block;
+      height: 1.1em;
+      vertical-align: middle;
+      border-bottom: 2.5px dashed var(--text-muted);
+      margin: 0 0.15em;
+    }
+    .mp-input {
+      display: inline-block;
+      margin: 0 0.15em !important;
+      padding: 0.1rem 0.35rem !important;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem !important;
+      font-weight: 600;
+      border: 2px solid var(--gold) !important;
+      border-radius: 8px !important;
+      background: var(--card-bg) !important;
+      color: var(--text-main) !important;
+      vertical-align: middle;
+      min-width: 4ch;
+      max-width: 100%;
+      box-sizing: content-box;
+    }
+    .mp-ok, .mp-fix { color: var(--green-text) !important; border-bottom: 2.5px solid var(--green-text); }
+    .mp-fix { border-bottom-style: dotted; }
+    .mp-wrong { color: #dc2626 !important; border-bottom: 2.5px solid #dc2626; }
+    .mp-clue { color: var(--orange-text) !important; border-bottom: 2.5px solid var(--orange-text); }
+    body.dark-mode .mp-wrong { color: #f87171 !important; border-bottom-color: #f87171; }
+    .mp-actions { display: flex; gap: 0.7rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+    .mp-actions .game-next-btn, .mp-actions .game-submit-btn { margin-top: 0; }
+    .mp-inline-msg { font-size: 0.8rem; color: var(--orange-text); }
+    .mp-result { margin-top: 1rem; }
+    .mp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .mp-stat { border-radius: 12px; padding: 0.7rem 0.4rem; text-align: center; border: 1.5px solid var(--border); }
+    .mp-stat b { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
+    .mp-stat span { font-size: 0.75rem; font-weight: 600; }
+    .mp-stat.good { background: var(--green); border-color: transparent; }
+    .mp-stat.good b, .mp-stat.good span { color: var(--green-text) !important; }
+    .mp-stat.warn { background: var(--orange); border-color: transparent; }
+    .mp-stat.warn b, .mp-stat.warn span { color: var(--orange-text) !important; }
+    .mp-stat.bad { background: #fee2e2; border-color: transparent; }
+    .mp-stat.bad b, .mp-stat.bad span { color: #b91c1c !important; }
+    body.dark-mode .mp-stat.bad { background: #3b1111; }
+    body.dark-mode .mp-stat.bad b, body.dark-mode .mp-stat.bad span { color: #f87171 !important; }
+    .mp-stat.neutral b { color: var(--text-main); }
+    .mp-stat.neutral span { color: var(--text-muted); }
+    .mp-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .mp-pill { font-size: 0.8rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1.5px solid var(--border); color: var(--text-main); }
+    .mp-pill.warn { border-color: var(--orange-text); color: var(--orange-text) !important; }
+    .mp-pill.bad { border-color: #dc2626; color: #b91c1c !important; }
+    body.dark-mode .mp-pill.bad { color: #f87171 !important; border-color: #f87171; }
+    .mp-result-msg { font-size: 0.92rem; font-weight: 600; color: var(--text-main); margin: 0.9rem 0 0.2rem; }
+    .mp-result .game-next-btn { margin-top: 0.7rem; }
+    .mp-status-block { margin-top: 0.8rem; padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: 12px; }
+    .mp-steps { display: flex; gap: 0.35rem; margin-top: 1.2rem; }
+    .mp-steps i { flex: 1; height: 6px; border-radius: 999px; background: var(--border); }
+    .mp-steps i.on { background: var(--gold); }
+    .mp-steps i.cur { background: rgba(244,201,93,0.45); }
+    @media (max-width: 500px) {
+      .mp-verse { font-size: 1.02rem; padding: 0.85rem 0.9rem; line-height: 2.3; }
+      .mp-input { font-size: 0.95rem !important; }
+      .mp-actions .game-next-btn, .mp-actions .game-submit-btn { flex: 1 1 auto; }
+      .mp-stat b { font-size: 1.2rem; }
+      .mp-stat span { font-size: 0.68rem; }
+    }
+
     /* Shlok Starters */
     .ssg-setup-label {
       font-size: 0.78rem;
@@ -5056,6 +5162,12 @@
 
         <div id="gamesMorePanel" style="display:none;">
           <div class="game-grid">
+            <div class="game-card" onclick="startGame('missingPieces')">
+              <div class="game-card-icon">🧩</div>
+              <div class="game-card-title">Missing Pieces</div>
+              <div class="game-card-desc">Study a shlok, then fill in the missing words as more disappear each step - until you write the whole shlok from memory.</div>
+              <div class="game-card-tag">5 steps</div>
+            </div>
             <div class="game-card" onclick="startGame('spotMistake')">
               <div class="game-card-icon">🔍</div>
               <div class="game-card-title">Spot the Mistake</div>
@@ -5218,6 +5330,49 @@
           <button class="game-next-btn" onclick="loadRevisionMode()" style="margin-top:1.2rem;">🔄 Try Again</button>
           <button class="game-next-btn" onclick="rmShowSelector()" style="margin-top:1.2rem;background:transparent;color:var(--text-main);border:1.5px solid var(--border);">← Revision options</button>
         </div>
+        </div>
+      </div>
+
+      <!-- MISSING PIECES (5 steps: fill in more missing words each step) -->
+      <div id="gameMissingPieces" class="game-screen" style="display:none;">
+        <div class="game-topbar">
+          <button class="game-back-btn" onclick="backToHub()">← Games</button>
+          <div class="game-score-label">🧩 <span id="mpCurrent">0</span> / <span id="mpTotal">0</span></div>
+        </div>
+
+        <div id="mpSetup">
+          <div class="card game-play-card" style="text-align:center;">
+            <div class="game-title-row">🧩 Missing Pieces</div>
+            <div class="game-instruction">Study a shlok, then fill in the missing words. Each step hides more words, until in step 5 you write the whole shlok from memory. Spelling just needs to be close enough - accents don't matter.</div>
+            <div class="ssg-setup-label">Choose your shloks</div>
+            <div class="mp-set-grid" id="mpSetRow"></div>
+            <div class="mp-range-row" id="mpRangeRow" style="display:none;">
+              <span>From shlok</span>
+              <input type="number" id="mpRangeFrom" min="1" max="315" placeholder="34" oninput="mpUpdateStartBtn()">
+              <span>to</span>
+              <input type="number" id="mpRangeTo" min="1" max="315" placeholder="59" oninput="mpUpdateStartBtn()">
+            </div>
+            <div id="mpLockedNote" class="mp-locked-note"></div>
+            <button class="game-next-btn ssg-start-btn" id="mpStartBtn" type="button" onclick="mpStart()">Start →</button>
+            <div id="mpSetupError" style="font-size:0.82rem;color:#dc2626;margin-top:0.5rem;"></div>
+          </div>
+        </div>
+
+        <div class="card game-play-card" id="mpPlayCard" style="display:none;">
+          <div class="mp-head">
+            <div class="ssg-number" id="mpShlokNum"></div>
+            <div class="mp-step-label" id="mpStepLabel"></div>
+          </div>
+          <div class="game-instruction" id="mpInstruction" style="margin-bottom:0.9rem;"></div>
+          <div class="mp-verse" id="mpVerse"></div>
+          <div class="mp-actions" id="mpActions"></div>
+          <div class="mp-result" id="mpResult" style="display:none;"></div>
+          <div class="mp-steps" id="mpSteps"></div>
+        </div>
+
+        <div id="mpDone" style="display:none; text-align:center; padding:2rem;">
+          <div id="mpDoneMsg"></div>
+          <button class="game-next-btn" type="button" onclick="mpShowSetup()" style="margin-top:1.2rem;">🧩 Choose more shloks</button>
         </div>
       </div>
 
@@ -5607,7 +5762,7 @@
       <div style="padding:1.5rem;">
 
         <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem;">
-          <div style="font-size:0.72rem;font-weight:700;color:var(--gold);background:rgba(244,201,93,0.12);border:1px solid rgba(244,201,93,0.3);border-radius:999px;padding:0.2rem 0.7rem;">November 2026</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--gold);background:rgba(244,201,93,0.12);border:1px solid rgba(244,201,93,0.3);border-radius:999px;padding:0.2rem 0.7rem;">December 2026</div>
           <div style="flex:1;height:1px;background:var(--border);"></div>
         </div>
 
@@ -5622,7 +5777,7 @@
             <div id="wnBody-home" style="max-height:0px;overflow:hidden;transition:max-height 0.3s ease;">
               <div style="display:flex;flex-direction:column;gap:0;padding:0 0.9rem 0.8rem;">
                 <div style="padding:0.5rem 0;">
-                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Your countdown on the home page <span class="wn-new-badge">NEW</span></div>
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Your countdown on the home page</div>
                   <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">Your personal countdown now sits under the home page cards, with how many shloks a day to learn to meet your aim by your countdown date.</div>
                 </div>
               </div>
@@ -5638,12 +5793,16 @@
             <div id="wnBody-games" style="max-height:0px;overflow:hidden;transition:max-height 0.3s ease;">
               <div style="display:flex;flex-direction:column;gap:0;padding:0 0.9rem 0.8rem;">
                 <div style="padding:0.5rem 0;border-bottom:1px solid var(--border);">
-                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Shlok Starters <span class="wn-new-badge">NEW</span></div>
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Missing Pieces <span class="wn-new-badge">NEW</span></div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">A new game in 'More Games' - study a shlok, then fill in the missing words one at a time as more disappear each step, until you write the whole shlok from memory. Spelling just needs to be close enough.</div>
+                </div>
+                <div style="padding:0.5rem 0;border-bottom:1px solid var(--border);">
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Shlok Starters</div>
                   <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">A new revision game in 'Main Games' - see just the first two words of each line, recite the whole shlok out loud, then mark whether you knew it and update its status (learnt, revise or memorised) as you go. At the end, you can go straight back through the ones you missed.</div>
                 </div>
                 <div style="padding:0.5rem 0;">
-                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Memorised check-in <span class="wn-new-badge">NEW</span></div>
-                  <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">'Revision Mode' now has a 'Memorised check-in' for memorised shloks you haven't practised in 3+ weeks, so you can make sure you still know them. On Sundays, 'Revise Now' will remind you if any are waiting.</div>
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Memorised check-in</div>
+                  <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">'Revision Mode' now has a 'Memorised check-in', so you can make sure you still know your memorised shloks - the ones you haven't practised for longest come first. Every Sunday, 'Revise Now' will remind you to do one.</div>
                 </div>
               </div>
             </div>
@@ -5658,7 +5817,7 @@
             <div id="wnBody-motivation" style="max-height:0px;overflow:hidden;transition:max-height 0.3s ease;">
               <div style="display:flex;flex-direction:column;gap:0;padding:0 0.9rem 0.8rem;">
                 <div style="padding:0.5rem 0;">
-                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Personal countdown <span class="wn-new-badge">NEW</span></div>
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">Personal countdown</div>
                   <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">The countdown on the 'Motivation' page is now yours - count down to your 'Target Shloks' date or any date you choose, with your own title.</div>
                 </div>
               </div>
@@ -5674,7 +5833,7 @@
             <div id="wnBody-general" style="max-height:0px;overflow:hidden;transition:max-height 0.3s ease;">
               <div style="display:flex;flex-direction:column;gap:0;padding:0 0.9rem 0.8rem;">
                 <div style="padding:0.5rem 0;">
-                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">More reliable saving <span class="wn-new-badge">NEW</span></div>
+                  <div style="font-size:0.78rem;font-weight:700;color:var(--text-main);">More reliable saving</div>
                   <div style="font-size:0.82rem;color:var(--text-muted);line-height:1.5;margin-top:0.1rem;">When signed in, you'll see 'Saving…' then '✓ Saved' once a change has reached your account. If something can't be saved, you'll be told and can tap 'Retry' - nothing is lost.</div>
                 </div>
               </div>
@@ -5863,12 +6022,12 @@
       <!-- SECTION 5: GAMES -->
       <div class="tutorial-slide">
         <div class="tutorial-section-label">🎮 Games</div>
-        <div class="tutorial-six-cards">
+        <div class="tutorial-four-cards">
           <div class="tutorial-card slide-games">
             <div class="tutorial-card-img">🎯</div>
             <div class="tutorial-card-body">
               <div class="tutorial-slide-title">Main & More Games</div>
-              <div class="tutorial-slide-text">'Main Games' has Daily Challenge, Revision Mode, Shlok Starters, Full Review, Mock Test and Challenge a Friend. 'More Games' has Spot the Mistake, Snap, Word Scramble, Quiz Time and Shlok Sequence.</div>
+              <div class="tutorial-slide-text">'Main Games' has Daily Challenge, Revision Mode, Shlok Starters, Full Review, Mock Test and Challenge a Friend. 'More Games' has Spot the Mistake, Snap, Word Scramble, Quiz Time, Shlok Sequence and Missing Pieces.</div>
             </div>
           </div>
           <div class="tutorial-card slide-games">
@@ -5889,7 +6048,7 @@
             <div class="tutorial-card-img">📋</div>
             <div class="tutorial-card-body">
               <div class="tutorial-slide-title">Revision Mode</div>
-              <div class="tutorial-slide-text">Test your revise shloks one by one. If you get one wrong, tag which part you couldn't remember - line 1, line 2, a specific word or the whole shlok. Next time it appears, a hint will remind you where to focus. There's also a 'Memorised check-in' for memorised shloks you haven't practised in 3+ weeks.</div>
+              <div class="tutorial-slide-text">Test your revise shloks one by one. If you get one wrong, tag which part you couldn't remember - line 1, line 2, a specific word or the whole shlok. Next time it appears, a hint will remind you where to focus. There's also a 'Memorised check-in' to make sure you still know your memorised shloks.</div>
             </div>
           </div>
           <div class="tutorial-card slide-games">
@@ -5897,6 +6056,13 @@
             <div class="tutorial-card-body">
               <div class="tutorial-slide-title">Shlok Starters</div>
               <div class="tutorial-slide-text">See the first two words of each line, recite the whole shlok out loud, then mark whether you knew it. If you didn't, tag which part was tricky - it shows as a hint in 'Revision Mode'. Update the shlok's status as you go.</div>
+            </div>
+          </div>
+          <div class="tutorial-card slide-games">
+            <div class="tutorial-card-img">🧩</div>
+            <div class="tutorial-card-body">
+              <div class="tutorial-slide-title">Missing Pieces</div>
+              <div class="tutorial-slide-text">Study a shlok, then fill in the missing words - more disappear each step until you write the whole shlok. Sets unlock as you learn shloks in order, or choose any range of shloks you've learnt.</div>
             </div>
           </div>
           <div class="tutorial-card slide-games">
@@ -9289,6 +9455,8 @@
           showToast("Add some shloks in 'My Mukhpath' first to play 'Shlok Starters'!");
           return;
         }
+      } else if (game === "missingPieces") {
+        // No count gate - the set picker shows what's unlocked
       } else if (game === "mockTest") {
         // No generic shlok-count gate here - the milestone selector screen
         // handles its own messaging based on how many shloks you know
@@ -9307,6 +9475,7 @@
       if (game === "dailyChallenge"){ document.getElementById("gameDailyChallenge").style.display = "block"; loadDailyChallenge(); }
       if (game === "revisionMode")  { document.getElementById("gameRevisionMode").style.display = "block";  rmShowSelector(); }
       if (game === "shlokStarters") { document.getElementById("gameShlokStarters").style.display = "block"; ssgShowSetup(); }
+      if (game === "missingPieces") { document.getElementById("gameMissingPieces").style.display = "block"; mpShowSetup(); }
       if (game === "fullReview")    { document.getElementById("gameFullReview").style.display = "block";    loadFullReview(); }
       if (game === "mockTest")      { document.getElementById("gameMockTest").style.display = "block";      loadMockTest(); }
       if (game === "kahootQuiz")    { document.getElementById("gameKahootQuiz").style.display = "block";    showKahootModeSelector(); }
@@ -9913,25 +10082,15 @@
       if (activeTab) requestAnimationFrame(() => positionNavIndicator(activeTab));
     });
 
-    // ── DUE FOR REVISION ──
-    // A memorised shlok is "due" once it hasn't been practised in a game for
-    // DUE_AFTER_DAYS days (counting from when it was last practised, or when
-    // it was memorised if it hasn't been practised since). Practising it in
-    // Shlok Starters, Revision Mode, Full Review, Mock Test or the Daily
-    // Challenge resets the clock.
-    const DUE_AFTER_DAYS = 21;
+    // ── PRACTICE TRACKING ──
+    // Records when a shlok was last practised in a game (Shlok Starters,
+    // Revision Mode, Full Review, Mock Test, Missing Pieces or the Daily
+    // Challenge). The memorised check-in uses it to put the shloks practised
+    // least recently first.
     function markPractised(shlok) {
       if (!shlok) return;
       shlok.lastPractised = localDateStr();
       shlok.statusUpdatedAt = Date.now();
-    }
-    function getDueShloks() {
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      return myShloks.filter(s => {
-        if (s.mastery !== "memorised") return false;
-        const d = parseLocalDate(s.lastPractised || s.memorisedDate || s.addedDate || "");
-        return d && Math.floor((today - d) / 86400000) >= DUE_AFTER_DAYS;
-      });
     }
     // Opens Revision Mode with "Memorised check-in" selected
     function startDuePractice() {
@@ -9948,14 +10107,14 @@
       const el = document.getElementById("reviseNowContent");
       if (!el) return;
 
-      // Sundays (Summary Sunday): if any memorised shloks haven't been
-      // practised in 3+ weeks, this card becomes a check-in prompt instead -
-      // it replaces the usual content, so the card stays the same size.
-      const dueCount = getDueShloks().length;
-      if (new Date().getDay() === 0 && dueCount > 0) {
+      // Every Sunday (Summary Sunday), if they have any memorised shloks,
+      // this card becomes a memorised check-in prompt instead - it replaces
+      // the usual content, so the card stays the same size.
+      const memCount = myShloks.filter(s => s.mastery === "memorised").length;
+      if (new Date().getDay() === 0 && memCount > 0) {
         el.innerHTML = `
           <div class="revise-checkin">
-            <div class="revise-checkin-text">📆 Want to check you still remember your memorised shloks? You haven't practised <strong>${dueCount} of them</strong> in 3+ weeks.</div>
+            <div class="revise-checkin-text">📆 It's Sunday - want to check you still remember your <strong>${memCount} memorised shlok${memCount !== 1 ? "s" : ""}</strong>?</div>
             <button type="button" class="revise-checkin-btn" onclick="startDuePractice()">Check them</button>
           </div>`;
         return;
@@ -12231,11 +12390,11 @@
        ------------------------------ */
     let rmPool = [], rmIndex = 0, rmKnown = 0, rmNotYet = 0;
     // "revise" = the usual Revision Mode (revise shloks); "checkin" = memorised
-    // shloks that haven't been practised in 3+ weeks (see getDueShloks)
+    // shloks - any of them, at any time, longest-unpractised first
     let rmMode = "revise", rmMoved = 0, rmAwaitingChoice = false;
 
     function rmCounts() {
-      return { revise: myShloks.filter(s => s.mastery === "revise").length, checkin: getDueShloks().length };
+      return { revise: myShloks.filter(s => s.mastery === "revise").length, checkin: myShloks.filter(s => s.mastery === "memorised").length };
     }
 
     function rmShowSelector() {
@@ -12253,7 +12412,7 @@
       if (!counts[rmMode]) rmMode = counts.revise ? "revise" : counts.checkin ? "checkin" : rmMode;
       const modes = [
         ["revise", "🔁 Revise shloks", "Shloks you've marked as revise. Get one right and it moves to memorised."],
-        ["checkin", "🏆 Memorised check-in", "Haven't practised these in 3+ weeks? Make sure you still know them."]
+        ["checkin", "🏆 Memorised check-in", "Make sure you still know your memorised shloks - the ones you haven't practised for longest come first."]
       ];
       document.getElementById("rmModeRow").innerHTML = modes.map(([val, label, desc]) => `
         <button type="button" class="ssg-tile ${rmMode === val ? "selected" : ""}" ${counts[val] ? "" : "disabled"}
@@ -12268,7 +12427,7 @@
       startBtn.style.display = n ? "inline-block" : "none";
       startBtn.textContent = `Start ${n} shlok${n !== 1 ? "s" : ""} →`;
       note.textContent = (!counts.revise && !counts.checkin)
-        ? "Nothing to revise right now - mark shloks as revise to practise them here, and memorised shloks will appear for a check-in once you haven't practised them for 3 weeks."
+        ? "Nothing to revise yet - mark shloks as revise or memorised to practise them here."
         : "";
     }
 
@@ -12286,7 +12445,7 @@
       rmMode = mode;
       if (mode === "checkin") {
         // Longest-unpractised first
-        rmPool = getDueShloks().sort((a, b) =>
+        rmPool = myShloks.filter(s => s.mastery === "memorised").sort((a, b) =>
           (a.lastPractised || a.memorisedDate || a.addedDate || "").localeCompare(b.lastPractised || b.memorisedDate || b.addedDate || ""));
       } else {
         rmPool = shuffle(myShloks.filter(s => s.mastery === "revise"));
@@ -12457,7 +12616,8 @@
       const ageEl = document.getElementById("rmAge");
       if (rmMode === "checkin" && shlok) {
         const days = shlokDaysSince(shlok.lastPractised || shlok.memorisedDate || shlok.addedDate);
-        ageEl.textContent = days === null ? "" : `${shlok.lastPractised ? "Last practised" : "Memorised"} ${days} day${days !== 1 ? "s" : ""} ago`;
+        const when = days === 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
+        ageEl.textContent = days === null ? "" : `${shlok.lastPractised ? "Last practised" : "Memorised"} ${when}`;
         ageEl.style.display = days === null ? "none" : "block";
       } else {
         ageEl.style.display = "none";
@@ -13004,6 +13164,378 @@
     function ssgPractiseMissed() {
       if (!ssgMissed.length) return;
       ssgBeginRound([...ssgMissed]);
+    }
+
+    /* ------------------------------
+       MISSING PIECES
+       ------------------------------ */
+    // Step 0: study the whole shlok. Steps 1-5: 20/40/60/80/100% of the
+    // words are blanked out (words that disappear stay gone). The user fills
+    // in one blank at a time and taps Check; spelling only needs to be close
+    // enough (accents, capitals and small typos are ignored). Every word must
+    // be right to move to the next step - otherwise it's back to step 0 to
+    // revise, then the same step again with the same words hidden.
+    // Each part of a dashed word is its own blank; words or parts of 3
+    // letters or fewer are never blanked.
+    const MP_SETS = [
+      { id: "s1", from: 1, to: 50 }, { id: "s2", from: 51, to: 100 },
+      { id: "s3", from: 101, to: 150 }, { id: "s4", from: 151, to: 200 },
+      { id: "s5", from: 201, to: 250 }, { id: "s6", from: 251, to: 300 },
+      { id: "s7", from: 301, to: 315 }, { id: "all", from: 1, to: 315 }
+    ];
+    let mpSetId = "s1";
+    let mpPool = [], mpShlokIdx = 0;
+    let mpWords = [], mpOrder = [], mpStep = 0, mpBlanks = [], mpCur = 0, mpAnswers = {};
+    let mpStepsFailed = 0, mpCompleted = 0;
+
+    // A set unlocks once every shlok from 1 up to the end of that set is on
+    // your list - the same rule as Mock Test.
+    function mpSetUnlocked(set) { return mtOrderedCount() >= set.to; }
+
+    function mpShowSetup() {
+      document.getElementById("mpSetup").style.display = "block";
+      document.getElementById("mpPlayCard").style.display = "none";
+      document.getElementById("mpDone").style.display = "none";
+      document.getElementById("mpCurrent").textContent = 0;
+      document.getElementById("mpTotal").textContent = 0;
+      mpRenderSetup();
+    }
+
+    function mpRenderSetup() {
+      const ordered = mtOrderedCount();
+      if (mpSetId !== "custom") {
+        const sel = MP_SETS.find(s => s.id === mpSetId);
+        if (!sel || !mpSetUnlocked(sel)) {
+          const firstOpen = MP_SETS.find(mpSetUnlocked);
+          mpSetId = firstOpen ? firstOpen.id : "custom";
+        }
+      }
+      const tiles = MP_SETS.map((s, i) => {
+        const open = mpSetUnlocked(s);
+        const label = s.id === "all" ? "All shloks" : `${s.from}-${s.to}`;
+        const sub = s.id === "all" ? "1-315" : `Set ${i + 1}`;
+        return `<button type="button" class="ssg-tile mp-set-tile ${mpSetId === s.id ? "selected" : ""} ${open ? "" : "locked"}" ${open ? "" : "disabled"}
+            aria-pressed="${mpSetId === s.id}" onclick="mpSetId='${s.id}'; mpRenderSetup();">
+            <span class="mp-set-label">${open ? "" : "🔒 "}${label}</span>
+            <span class="ssg-tile-sub">${open ? sub : `Learn 1-${s.to} to unlock`}</span>
+          </button>`;
+      });
+      tiles.push(`<button type="button" class="ssg-tile mp-set-tile ${mpSetId === "custom" ? "selected" : ""}"
+          aria-pressed="${mpSetId === "custom"}" onclick="mpSetId='custom'; mpRenderSetup();">
+          <span class="mp-set-label">✏️ Choose</span>
+          <span class="ssg-tile-sub">any range</span>
+        </button>`);
+      document.getElementById("mpSetRow").innerHTML = tiles.join("");
+      document.getElementById("mpRangeRow").style.display = mpSetId === "custom" ? "flex" : "none";
+      document.getElementById("mpLockedNote").textContent = ordered < 50
+        ? `Sets unlock as you learn shloks in order - learn shloks 1-50 to unlock the first set. You can still choose any range of shloks you've learnt.`
+        : "";
+      mpUpdateStartBtn();
+    }
+
+    function mpGetPool() {
+      if (mpSetId === "custom") {
+        let a = parseInt(document.getElementById("mpRangeFrom").value, 10);
+        let b = parseInt(document.getElementById("mpRangeTo").value, 10);
+        if (!a || !b) return [];
+        a = Math.max(1, Math.min(315, a)); b = Math.max(1, Math.min(315, b));
+        if (a > b) [a, b] = [b, a];
+        // Only the shloks in that range that are on your list
+        const tracked = new Set(myShloks.map(s => s.number));
+        const out = [];
+        for (let n = a; n <= b; n++) if (tracked.has(String(n))) out.push(String(n));
+        return out;
+      }
+      const set = MP_SETS.find(s => s.id === mpSetId);
+      if (!set || !mpSetUnlocked(set)) return [];
+      const out = [];
+      for (let n = set.from; n <= set.to; n++) out.push(String(n));
+      return out;
+    }
+
+    function mpUpdateStartBtn() {
+      const pool = mpGetPool();
+      const btn = document.getElementById("mpStartBtn");
+      const err = document.getElementById("mpSetupError");
+      err.textContent = "";
+      btn.style.display = pool.length ? "inline-block" : "none";
+      if (pool.length) {
+        const first = pool[0], last = pool[pool.length - 1];
+        btn.textContent = pool.length === 1 ? `Start shlok ${first} →` : `Start shloks ${first}-${last} →`;
+      } else if (mpSetId === "custom") {
+        const a = document.getElementById("mpRangeFrom").value, b = document.getElementById("mpRangeTo").value;
+        err.textContent = (a && b) ? "None of the shloks in that range are on your list yet - add them in 'My Mukhpath' first." : "Enter the shlok numbers to start from and end at.";
+      }
+    }
+
+    // Splits a shlok into words. Each part of a dashed word is its own word
+    // (e.g. "Paramātma-Parabrahma-Sahajānanda-darshitā" is four words, so
+    // one step might blank just "Parabrahma"); the dashes always stay shown.
+    function mpTokenise(master) {
+      const words = [];
+      [master.line1, master.line2].forEach((line, li) => {
+        const tokens = String(line || "").trim().split(/\s+/).filter(Boolean);
+        tokens.forEach((tok, ti) => {
+          const parts = tok.split(/(-)/);
+          for (let i = 0; i < parts.length; i += 2) {
+            if (!parts[i]) continue;
+            const sep = i + 1 < parts.length ? "-" : (ti < tokens.length - 1 ? " " : (li === 0 ? "\n" : ""));
+            words.push({ text: parts[i], sep });
+          }
+        });
+      });
+      return words;
+    }
+
+    // Short words or dashed parts (3 letters or fewer, e.g. cha, sa, na)
+    // are never blanked
+    function mpCanHide(word) { return mpNormalise(word.text).length > 3; }
+
+    // ── Lenient spelling check ──
+    function mpNormalise(w) {
+      return String(w || "").toLowerCase().normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/[^a-z]/g, "");
+    }
+    function mpEditDistance(a, b) {
+      const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+      return d[a.length][b.length];
+    }
+    // "exact" = same once accents/capitals are ignored; "close" = small typo;
+    // "wrong" otherwise
+    function mpMatch(typed, answer) {
+      const t = mpNormalise(typed), a = mpNormalise(answer);
+      if (!t) return "wrong";
+      if (t === a) return "exact";
+      const allowed = a.length <= 3 ? 0 : a.length <= 6 ? 1 : 2;
+      return mpEditDistance(t, a) <= allowed ? "close" : "wrong";
+    }
+
+    function mpStart() {
+      const pool = mpGetPool();
+      if (!pool.length) { mpUpdateStartBtn(); return; }
+      mpPool = pool;
+      mpShlokIdx = 0;
+      document.getElementById("mpTotal").textContent = mpPool.length;
+      document.getElementById("mpSetup").style.display = "none";
+      document.getElementById("mpDone").style.display = "none";
+      document.getElementById("mpPlayCard").style.display = "block";
+      mpLoadShlok();
+    }
+
+    function mpLoadShlok() {
+      if (mpShlokIdx >= mpPool.length) { mpFinishSet(); return; }
+      const master = allShloks.find(a => a.id === mpPool[mpShlokIdx]);
+      mpWords = mpTokenise(master);
+      mpOrder = shuffle(mpWords.map((_, i) => i).filter(i => mpCanHide(mpWords[i])));
+      mpStepsFailed = 0; mpCompleted = 0;
+      document.getElementById("mpCurrent").textContent = mpShlokIdx + 1;
+      mpShowStudy(false);
+    }
+
+    function mpHiddenForStep(step) {
+      const count = step >= 5 ? mpOrder.length : Math.max(1, Math.round(mpOrder.length * step / 5));
+      return new Set(mpOrder.slice(0, count));
+    }
+
+    function mpRenderSteps() {
+      document.getElementById("mpSteps").innerHTML = [1, 2, 3, 4, 5]
+        .map(n => `<i class="${n <= mpCompleted ? "on" : n === mpStep ? "cur" : ""}"></i>`).join("");
+    }
+
+    function mpHeader(stepText, instruction) {
+      document.getElementById("mpShlokNum").textContent = `Shlok ${mpPool[mpShlokIdx]}`;
+      document.getElementById("mpStepLabel").textContent = stepText;
+      document.getElementById("mpInstruction").textContent = instruction;
+    }
+
+    // Step 0 - the whole shlok to study (also shown after a failed step)
+    function mpShowStudy(isRetry) {
+      if (!isRetry) mpStep = 0;
+      const master = allShloks.find(a => a.id === mpPool[mpShlokIdx]);
+      mpHeader(isRetry ? `Revise, then try step ${mpStep} again` : "Step 0 of 5",
+        "Take some time to remember, revise and recall this shlok. When you're ready, tap 'I'm ready' and the game will start.");
+      document.getElementById("mpVerse").innerHTML = `${master.line1}<br>${master.line2}`;
+      document.getElementById("mpVerse").className = "mp-verse mp-study";
+      document.getElementById("mpActions").innerHTML =
+        `<button type="button" class="game-next-btn" onclick="${isRetry ? `mpBeginStep(${mpStep})` : "mpBeginStep(1)"}">I'm ready →</button>`;
+      document.getElementById("mpResult").style.display = "none";
+      document.getElementById("mpResult").innerHTML = "";
+      mpRenderSteps();
+    }
+
+    function mpBeginStep(step) {
+      mpStep = step;
+      const hidden = mpHiddenForStep(step);
+      mpBlanks = mpWords.map((_, i) => i).filter(i => hidden.has(i));
+      mpCur = 0;
+      mpAnswers = {};
+      const pct = step * 20;
+      mpHeader(`Step ${step} of 5 · ${pct}% hidden`,
+        step === 5 ? "Write the whole shlok from memory, one word at a time. Type each word, then tap Check." : "Type the highlighted word, then tap Check to move on.");
+      document.getElementById("mpVerse").className = "mp-verse";
+      document.getElementById("mpResult").style.display = "none";
+      document.getElementById("mpActions").innerHTML =
+        `<button type="button" class="game-next-btn" id="mpCheckBtn" onclick="mpCheck()">Check</button>
+         <button type="button" class="game-submit-btn" id="mpClueBtn" onclick="mpClue()">💡 Clue</button>
+         <span id="mpInlineMsg" class="mp-inline-msg"></span>`;
+      mpRenderSteps();
+      mpRenderVerse();
+    }
+
+    function mpEscape(s) {
+      return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function mpRenderVerse() {
+      const html = mpWords.map((w, i) => {
+        const sep = w.sep === "\n" ? "<br>" : w.sep === " " ? " " : mpEscape(w.sep);
+        const bi = mpBlanks.indexOf(i);
+        let cell;
+        if (bi === -1) cell = `<span class="mp-word">${mpEscape(w.text)}</span>`;
+        else if (mpAnswers[i]) {
+          const a = mpAnswers[i];
+          cell = a.result === "wrong"
+            ? `<span class="mp-word mp-wrong">${mpEscape(a.typed || "?")}</span>`
+            : `<span class="mp-word mp-${a.result === "clue" ? "clue" : a.result === "close" ? "fix" : "ok"}">${mpEscape(w.text)}</span>`;
+        } else if (bi === mpCur) {
+          cell = `<input type="text" id="mpInput" class="mp-input" style="width:${Math.max(4, w.text.length + 1)}ch"
+                   autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Missing word ${bi + 1} of ${mpBlanks.length}">`;
+        } else {
+          cell = `<span class="mp-blank" style="width:${Math.max(3, w.text.length)}ch"></span>`;
+        }
+        return cell + sep;
+      }).join("");
+      document.getElementById("mpVerse").innerHTML = html;
+      const input = document.getElementById("mpInput");
+      if (input) {
+        input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mpCheck(); } });
+        input.focus({ preventScroll: true });
+      }
+    }
+
+    function mpCheck() {
+      const input = document.getElementById("mpInput");
+      if (!input) return;
+      const typed = input.value.trim();
+      const msg = document.getElementById("mpInlineMsg");
+      if (!typed) { msg.textContent = "Type the word first - or tap 💡 Clue if you're stuck."; input.focus(); return; }
+      msg.textContent = "";
+      const idx = mpBlanks[mpCur];
+      const r = mpMatch(typed, mpWords[idx].text);
+      mpAnswers[idx] = { typed, result: r === "exact" ? "ok" : r };
+      mpAdvance();
+    }
+
+    function mpClue() {
+      if (!document.getElementById("mpInput")) return;
+      const idx = mpBlanks[mpCur];
+      mpAnswers[idx] = { typed: "", result: "clue" };
+      document.getElementById("mpInlineMsg").textContent = "";
+      mpAdvance();
+    }
+
+    function mpAdvance() {
+      mpCur++;
+      mpRenderVerse();
+      if (mpCur >= mpBlanks.length) mpFinishStep();
+    }
+
+    function mpFinishStep() {
+      const res = mpBlanks.map(i => ({ i, ...mpAnswers[i] }));
+      const ok = res.filter(r => r.result === "ok").length;
+      const fixes = res.filter(r => r.result === "close");
+      const clues = res.filter(r => r.result === "clue");
+      const wrong = res.filter(r => r.result === "wrong");
+      const passed = !wrong.length && !clues.length;
+      // Reveal the correct words for the wrong ones
+      wrong.forEach(r => { mpAnswers[r.i].revealed = true; });
+      document.getElementById("mpVerse").innerHTML = mpWords.map((w, i) => {
+        const sep = w.sep === "\n" ? "<br>" : w.sep === " " ? " " : mpEscape(w.sep);
+        const a = mpAnswers[i];
+        const cls = !a ? "" : a.result === "wrong" ? "mp-wrong" : a.result === "clue" ? "mp-clue" : a.result === "close" ? "mp-fix" : "mp-ok";
+        return `<span class="mp-word ${cls}">${mpEscape(w.text)}</span>` + sep;
+      }).join("");
+      document.getElementById("mpActions").innerHTML = "";
+
+      const tile = (n, label, cls) => `<div class="mp-stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
+      const stats = passed
+        ? tile(ok, "✅ correct", "good") + tile(fixes.length, "✏️ spelling fixed", "neutral") + tile(0, "❌ missed", "neutral")
+        : tile(ok + fixes.length, "✅ correct", "good") + tile(clues.length, "💡 clue used", clues.length ? "warn" : "neutral") + tile(wrong.length, "❌ missed", wrong.length ? "bad" : "neutral");
+      const pills = [
+        ...fixes.map(r => `<span class="mp-pill neutral">✏️ you wrote <strong>${mpEscape(r.typed)}</strong> → ${mpEscape(mpWords[r.i].text)}</span>`),
+        ...clues.map(r => `<span class="mp-pill warn">💡 clue: ${mpEscape(mpWords[r.i].text)}</span>`),
+        ...wrong.map(r => `<span class="mp-pill bad">❌ you wrote <strong>${mpEscape(r.typed)}</strong> → ${mpEscape(mpWords[r.i].text)}</span>`)
+      ].join("");
+
+      const num = mpPool[mpShlokIdx];
+      let next;
+      if (!passed) {
+        mpStepsFailed++;
+        next = `<div class="mp-result-msg">Every word needs to be right to move on. Revise the shlok, then try step ${mpStep} again.</div>
+          <button type="button" class="game-next-btn" onclick="mpShowStudy(true)">Revise and try again</button>`;
+      } else if (mpStep < 5) {
+        next = `<div class="mp-result-msg">🎉 Step ${mpStep} complete!</div>
+          <button type="button" class="game-next-btn" onclick="mpBeginStep(${mpStep + 1})">Next step →</button>`;
+      } else {
+        // Whole shlok written from memory
+        const mine = myShloks.find(s => s.number === num);
+        if (mine) { markPractised(mine); save(); }
+        const statusRow = mine ? `
+          <div class="mp-status-block">
+            <div class="ssg-setup-label" style="margin-top:0;">Update this shlok's status <span style="font-weight:500;text-transform:none;letter-spacing:0;">(optional)</span></div>
+            <div class="ssg-status-options" id="mpStatusOptions">${mpStatusButtons(mine)}</div>
+          </div>` : "";
+        const isLast = mpShlokIdx >= mpPool.length - 1;
+        next = `<div class="mp-result-msg">🏆 You wrote the whole of shlok ${num} from memory!</div>
+          ${statusRow}
+          <button type="button" class="game-next-btn" onclick="mpNextShlok()">${isLast ? "Finish →" : "Next shlok →"}</button>`;
+      }
+      const result = document.getElementById("mpResult");
+      result.innerHTML = `<div class="mp-stats">${stats}</div>${pills ? `<div class="mp-pills">${pills}</div>` : ""}${next}`;
+      result.style.display = "block";
+      if (passed) mpCompleted = mpStep;
+      mpRenderSteps();
+    }
+
+    function mpStatusButtons(mine) {
+      return ["learnt", "revise", "memorised"].map(st => `
+        <button type="button" class="ssg-status-btn ${mine.mastery === st ? "current" : ""}" data-status="${st}" onclick="mpSetStatus('${st}')">${SSG_STATUS_LABELS[st]}</button>`).join("");
+    }
+
+    function mpSetStatus(status) {
+      const num = mpPool[mpShlokIdx];
+      const mine = myShloks.find(s => s.number === num);
+      if (!mine || mine.mastery === status) return;
+      mine.mastery = status;
+      mine.statusUpdatedAt = Date.now();
+      if (status === "memorised") { mine.memorisedDate = localDateStr(); mine.reviseHint = null; }
+      save(`Shlok ${num} marked as ${SSG_STATUS_LABELS[status].toLowerCase()}`);
+      render(); updateDashboard(); updateHomePage();
+      const opts = document.getElementById("mpStatusOptions");
+      if (opts) opts.innerHTML = mpStatusButtons(mine);
+    }
+
+    function mpNextShlok() {
+      mpShlokIdx++;
+      mpLoadShlok();
+    }
+
+    function mpFinishSet() {
+      document.getElementById("mpPlayCard").style.display = "none";
+      const n = mpPool.length;
+      document.getElementById("mpDoneMsg").innerHTML =
+        `<div style="font-size:1.6rem; font-weight:800; color:var(--text-main); margin-bottom:0.8rem;">All Pieces Found! 🧩</div>
+         <div style="font-size:1rem; color:var(--text-muted);">You wrote ${n === 1 ? "the whole shlok" : `all ${n} shloks`} from memory - well done!</div>`;
+      document.getElementById("mpDone").style.display = "block";
     }
 
     let frPool = [], frIndex = 0, frKnown = 0, frNotYet = 0;
@@ -15633,3 +16165,5 @@
   </script>
 </body>
 </html>
+
+
