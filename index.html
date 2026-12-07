@@ -5353,6 +5353,8 @@
               <input type="number" id="mpRangeTo" min="1" max="315" placeholder="59" oninput="mpUpdateStartBtn()">
             </div>
             <div id="mpLockedNote" class="mp-locked-note"></div>
+            <div class="ssg-setup-label">Order</div>
+            <div class="ssg-tile-grid ssg-tile-grid-2" id="mpOrderRow"></div>
             <button class="game-next-btn ssg-start-btn" id="mpStartBtn" type="button" onclick="mpStart()">Start →</button>
             <div id="mpSetupError" style="font-size:0.82rem;color:#dc2626;margin-top:0.5rem;"></div>
           </div>
@@ -13184,6 +13186,7 @@
       { id: "s7", from: 301, to: 315 }, { id: "all", from: 1, to: 315 }
     ];
     let mpSetId = "s1";
+    let mpOrderMode = "order";
     let mpPool = [], mpShlokIdx = 0;
     let mpWords = [], mpOrder = [], mpStep = 0, mpBlanks = [], mpCur = 0, mpAnswers = {};
     let mpStepsFailed = 0, mpCompleted = 0;
@@ -13226,6 +13229,12 @@
           <span class="ssg-tile-sub">any range</span>
         </button>`);
       document.getElementById("mpSetRow").innerHTML = tiles.join("");
+      document.getElementById("mpOrderRow").innerHTML = [["order", "🔢", "In order"], ["random", "🔀", "Random"]].map(([val, icon, label]) => `
+        <button type="button" class="ssg-tile ${mpOrderMode === val ? "selected" : ""}"
+          aria-pressed="${mpOrderMode === val}" onclick="mpOrderMode='${val}'; mpRenderSetup();">
+          <span class="ssg-tile-icon">${icon}</span>
+          <span class="ssg-tile-label">${label}</span>
+        </button>`).join("");
       document.getElementById("mpRangeRow").style.display = mpSetId === "custom" ? "flex" : "none";
       document.getElementById("mpLockedNote").textContent = ordered < 50
         ? `Sets unlock as you learn shloks in order - learn shloks 1-50 to unlock the first set. You can still choose any range of shloks you've learnt.`
@@ -13322,7 +13331,7 @@
     function mpStart() {
       const pool = mpGetPool();
       if (!pool.length) { mpUpdateStartBtn(); return; }
-      mpPool = pool;
+      mpPool = mpOrderMode === "random" ? shuffle(pool) : pool;
       mpShlokIdx = 0;
       document.getElementById("mpTotal").textContent = mpPool.length;
       document.getElementById("mpSetup").style.display = "none";
